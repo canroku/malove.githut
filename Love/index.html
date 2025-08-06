@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Özel ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Müzik Kontrolleri -->
+    <div class="music-controls">
+        <button id="musicToggle" class="music-btn" onclick="toggleMusic()">🎵</button>
+        <button id="nextSong" class="music-btn" onclick="nextSong()">⏭️</button>
+        <button id="openYoutube" class="music-btn" onclick="openYoutube()">📺</button>
+        <div class="song-info" id="songInfo">Aşk Şarkısı 1</div>
+    </div>
+
+    <!-- Geri Butonu -->
+    <div class="back-button" id="backButton" onclick="goBack()">
+        ← Geri
+    </div>
+
+    <!-- Müzik Çalar -->
+    <audio id="backgroundMusic" loop autoplay>
+        <source id="audioSource" src="" type="audio/mpeg">
+    </audio>
+
+    <!-- Romantik Efektler -->
+    <div class="romantic-effects" id="romanticEffects"></div>
+    <div class="sparkles" id="sparkles"></div>
+    <!-- Ana Ekran -->
+    <div id="screen1" class="screen active">
+        <div class="container">
+            <h1 class="greeting">Merhabaa! 💕</h1>
+            <div class="cat-container">
+                <div class="cat-photo-container">
+                    <img id="catPhoto1" class="cat-photo" src="https://placekitten.com/300/300" alt="Tatlı Kedi" onerror="this.style.display='none'; document.querySelector('.cat-with-flower').style.display='block';">
+                    <div class="cat-with-flower" style="display: none;">
+                        <div class="cat">
+                            <div class="cat-head">
+                                <div class="cat-ears">
+                                    <div class="ear left"></div>
+                                    <div class="ear right"></div>
+                                </div>
+                                <div class="cat-face">
+                                    <div class="eyes">
+                                        <div class="eye left"></div>
+                                        <div class="eye right"></div>
+                                    </div>
+                                    <div class="nose"></div>
+                                    <div class="mouth"></div>
+                                </div>
+                            </div>
+                            <div class="cat-body"></div>
+                            <div class="cat-paws">
+                                <div class="paw left"></div>
+                                <div class="paw right"></div>
+                            </div>
+                        </div>
+                        <div class="flower">
+                            <div class="stem"></div>
+                            <div class="petals">
+                                <div class="petal"></div>
+                                <div class="petal"></div>
+                                <div class="petal"></div>
+                                <div class="petal"></div>
+                                <div class="petal"></div>
+                            </div>
+                            <div class="center"></div>
+                        </div>
+                    </div>
+                    <div class="photo-frame"></div>
+                </div>
+            </div>
+            <button class="continue-btn" onclick="goToScreen2()">Devam Et 💖</button>
+        </div>
+    </div>
+
+    <!-- İkinci Ekran -->
+    <div id="screen2" class="screen">
+        <div class="container">
+            <div class="cat-question">
+                <div class="cat-photo-container">
+                    <img id="catPhoto2" class="cat-photo questioning" src="https://cataas.com/cat/says/Devam%20etmek%20istiyor%20musun?/cute?width=250&height=250&color=white&s=30" alt="Sorgulayan Kedi" onerror="this.style.display='none'; document.querySelector('.cat-simple').style.display='block';">
+                    <div class="cat-simple" style="display: none;">
+                        <div class="cat-head">
+                            <div class="cat-ears">
+                                <div class="ear left"></div>
+                                <div class="ear right"></div>
+                            </div>
+                            <div class="cat-face">
+                                <div class="eyes">
+                                    <div class="eye left"></div>
+                                    <div class="eye right"></div>
+                                </div>
+                                <div class="nose"></div>
+                                <div class="mouth"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="speech-bubble">
+                    Devam etmekte gerçekten istiyorsun? 🤔
+                </div>
+            </div>
+            <div class="buttons">
+                <button class="yes-btn" onclick="goToScreen3()">Evet 💕</button>
+                <button class="no-btn" onclick="goToScreen1()">Hayır 😔</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Üçüncü Ekran -->
+    <div id="screen3" class="screen">
+        <div class="container">
+            <div class="cat-confession">
+                <div class="confession-photos">
+                    <div class="cat-photo-container main-cat">
+                        <img id="catPhoto3" class="cat-photo happy" src="https://placekitten.com/300/300" alt="Mutlu Kedi" onerror="this.style.display='none'; document.querySelector('.cat-happy').style.display='block';">
+                        <div class="cat-happy" style="display: none;">
+                            <div class="cat-head">
+                                <div class="cat-ears">
+                                    <div class="ear left"></div>
+                                    <div class="ear right"></div>
+                                </div>
+                                <div class="cat-face">
+                                    <div class="eyes">
+                                        <div class="eye left happy"></div>
+                                        <div class="eye right happy"></div>
+                                    </div>
+                                    <div class="nose"></div>
+                                    <div class="mouth happy"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="love-message">💕 Biliyordum beni sevdiğini! 💕</div>
+                    <div class="cat-gallery">
+                        <img class="gallery-cat" src="https://cataas.com/cat" alt="Sevimli Kedi 1">
+                        <img class="gallery-cat" src="https://cataas.com/cat" alt="Sevimli Kedi 2">
+                        <img class="gallery-cat" src="https://cataas.com/cat" alt="Sevimli Kedi 3">
+                    </div>
+                </div>
+            </div>
+            <div class="buttons">
+                <button class="yes-btn" onclick="goToScreen4()">Evet 💖</button>
+                <button class="angry-btn" onclick="goToScreen5()">Bana kızgın mısın? 😾</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dördüncü Ekran - Dans -->
+    <div id="screen4" class="screen">
+        <div class="container">
+            <h1 class="celebration">Olley, gel seni öpeyyyim! 💋</h1>
+            <div class="dancing-cat">
+                <div class="cat-with-flower-container">
+                    <img id="catPhoto4" class="cat-photo dancing" src="https://cataas.com/cat?filter=mono" alt="Çiçekli Kedi">
+                    <div class="flower-in-paw">
+                        <div class="flower-stem"></div>
+                        <div class="flower-bloom">
+                            <div class="flower-petal"></div>
+                            <div class="flower-petal"></div>
+                            <div class="flower-petal"></div>
+                            <div class="flower-petal"></div>
+                            <div class="flower-petal"></div>
+                            <div class="flower-center"></div>
+                        </div>
+                    </div>
+                    <div class="cat-dance-fallback" style="display: none;">
+                        <div class="cat-head">
+                            <div class="cat-ears">
+                                <div class="ear left"></div>
+                                <div class="ear right"></div>
+                            </div>
+                            <div class="cat-face">
+                                <div class="eyes">
+                                    <div class="eye left happy"></div>
+                                    <div class="eye right happy"></div>
+                                </div>
+                                <div class="nose"></div>
+                                <div class="mouth happy"></div>
+                            </div>
+                        </div>
+                        <div class="cat-body dance"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="hearts">
+                <div class="heart"></div>
+                <div class="heart"></div>
+                <div class="heart"></div>
+                <div class="heart"></div>
+                <div class="heart"></div>
+            </div>
+            <div class="kiss-invitation">
+                <p>💕 Hadi gel buraya! 💕</p>
+                <button class="kiss-btn" onclick="goToScreen6()">Öp beni! 😘</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Beşinci Ekran - Kızgınlık -->
+    <div id="screen5" class="screen">
+        <div class="container">
+            <div class="angry-question">
+                <h2>Bana sinirli misin? 😿</h2>
+                <div class="buttons">
+                    <button id="movingYes" class="moving-yes-btn" onclick="handleMovingYes()">Evet 😡</button>
+                    <button class="no-btn" onclick="goToScreen6()">Hayır 💕</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Altıncı Ekran - Öpücük -->
+    <div id="screen6" class="screen">
+        <div class="container">
+            <div class="kiss-scene">
+                <div class="cat-with-rose">
+                    <div class="cat-photo-container">
+                        <img id="catPhoto6" class="cat-photo loving" src="https://cataas.com/cat/says/Seni%20Seviyorum!/cute?width=300&height=300&color=red&s=30" alt="Sevgi Dolu Kedi" onerror="this.style.display='none'; document.querySelector('.cat-loving').style.display='block';">
+                        <div class="cat-loving" style="display: none;">
+                            <div class="cat-head">
+                                <div class="cat-ears">
+                                    <div class="ear left"></div>
+                                    <div class="ear right"></div>
+                                </div>
+                                <div class="cat-face">
+                                    <div class="eyes">
+                                        <div class="eye left loving"></div>
+                                        <div class="eye right loving"></div>
+                                    </div>
+                                    <div class="nose"></div>
+                                    <div class="mouth loving"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rose">
+                        <div class="rose-stem"></div>
+                        <div class="rose-flower">
+                            <div class="rose-petal"></div>
+                            <div class="rose-petal"></div>
+                            <div class="rose-petal"></div>
+                            <div class="rose-petal"></div>
+                            <div class="rose-petal"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kiss-message">
+                    💋 Seni çok seviyorum! 💋
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
